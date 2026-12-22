@@ -982,7 +982,7 @@ def reddit_status(a):
     if key2:
         konto = ""
         try:
-            req = urllib.request.Request(SERPAPI_KONTO + "?" + urllib.parse.urlencode({"api_key": key2}))
+            req = urllib.request.Request(SERPAPI_KONTO + "?" + urllib.parse.urlencode([("api_key", key2)]))
             with urllib.request.urlopen(req, timeout=20) as r:
                 k = json.loads(r.read())
             konto = (f", laut SerpApi diesen Monat {k.get('this_month_usage', '?')} genutzt, "
